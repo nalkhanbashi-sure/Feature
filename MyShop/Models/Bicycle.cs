@@ -32,3 +32,4 @@ namespace MyShop.Models
         public string Slug => $"{Brand}-{Model}-{Year}".ToLower().Replace(" ", "-");   
     }
 }
+//important
