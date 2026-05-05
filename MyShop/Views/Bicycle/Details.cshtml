@@ -5,7 +5,7 @@
 }
 
 <h1>Bike Details</h1>
-
+<input type="hidden" value="@Model.Id" /> @* naif *@
 
 @* Brand = "Trek",
                   Model = "FX 1",
@@ -26,6 +26,7 @@
                     <li class="list-group-item">@Model.Type</li>
                     <li class="list-group-item">@Model.Price?.ToString("C")</li>
                     <li class="list-group-item">@Model.Color</li>
+                    <li class="list-group-item"><a asp-controller="ShoppingCart" asp-action="AddToCart" asp-route-id="@Model.Id" class="btn btn-primary">Add to Cart</a></li> @* naif *@
                 </ul>
             </div>
         </div>
