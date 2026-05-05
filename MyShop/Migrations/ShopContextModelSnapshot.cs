@@ -17,7 +17,7 @@ namespace MyShop.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.1")
+                .HasAnnotation("ProductVersion", "8.0.1")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -45,14 +45,16 @@ namespace MyShop.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("Price")
+                    b.Property<decimal?>("Price")
+                        .IsRequired()
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Type")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("Year")
+                    b.Property<int?>("Year")
+                        .IsRequired()
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -114,45 +116,62 @@ namespace MyShop.Migrations
                             Price = 550.00m,
                             Type = "Mountain",
                             Year = 2022
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Brand = "Giant",
+                            Color = "Silver",
+                            ImageFileName = "giant-escape-silver.jpg",
+                            Model = "Escape 3",
+                            Price = 400.00m,
+                            Type = "Hybrid",
+                            Year = 2023
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Brand = "Specialized",
+                            Color = "Black",
+                            ImageFileName = "specialized-sirrus-black.jpg",
+                            Model = "Sirrus X 3.0",
+                            Price = 700.00m,
+                            Type = "Hybrid",
+                            Year = 2022
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Brand = "Cannondale",
+                            Color = "Orange",
+                            ImageFileName = "cannondale-topstone-orange.jpg",
+                            Model = "Topstone Carbon Lefty 3",
+                            Price = 3000.00m,
+                            Type = "Gravel",
+                            Year = 2023
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Brand = "Trek",
+                            Color = "Blue",
+                            ImageFileName = "trek-domane-blue.jpg",
+                            Model = "Domane SL 5",
+                            Price = 2500.00m,
+                            Type = "Road",
+                            Year = 2023
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Brand = "Giant",
+                            Color = "Yellow",
+                            ImageFileName = "giant-talon-yellow.jpg",
+                            Model = "Talon 29 3",
+                            Price = 700.00m,
+                            Type = "Mountain",
+                            Year = 2022
                         });
-                });
-
-            modelBuilder.Entity("MyShop.Models.Perchase", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("BicycleId")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime?>("PurchaseDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int?>("Quantity")
-                        .HasColumnType("int");
-
-                    b.Property<decimal?>("Total")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("BicycleId");
-
-                    b.ToTable("Perchases");
-                });
-
-            modelBuilder.Entity("MyShop.Models.Perchase", b =>
-                {
-                    b.HasOne("MyShop.Models.Bicycle", "Bicycle")
-                        .WithMany()
-                        .HasForeignKey("BicycleId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Bicycle");
                 });
 #pragma warning restore 612, 618
         }

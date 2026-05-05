@@ -9,7 +9,6 @@ namespace MyShop.Models
         }
 
         public DbSet<Bicycle> Bicycles { get; set; }
-        public DbSet<Perchase> Perchases { get; set; } // naif
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
